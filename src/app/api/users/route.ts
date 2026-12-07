@@ -25,12 +25,12 @@ export async function GET(req: NextRequest) {
     }
     if (search) {
       where.OR = [
-        { name: { contains: search } },
-        { district: { contains: search } },
-        { state: { contains: search } },
-        { businessName: { contains: search } },
-        { kisanId: { contains: search } },
-        { mandiLicense: { contains: search } },
+        { name: { contains: search, mode: "insensitive" } },
+        { district: { contains: search, mode: "insensitive" } },
+        { state: { contains: search, mode: "insensitive" } },
+        { businessName: { contains: search, mode: "insensitive" } },
+        { kisanId: { contains: search, mode: "insensitive" } },
+        { mandiLicense: { contains: search, mode: "insensitive" } },
       ];
     }
 

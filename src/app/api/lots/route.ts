@@ -43,16 +43,16 @@ export async function GET(req: NextRequest) {
     }
 
     if (district && district !== "ALL") {
-      where.district = { contains: district };
+      where.district = { contains: district, mode: "insensitive" };
     }
 
     if (search) {
       where.OR = [
-        { cropName: { contains: search } },
-        { category: { contains: search } },
-        { district: { contains: search } },
-        { description: { contains: search } },
-        { farmer: { name: { contains: search } } },
+        { cropName: { contains: search, mode: "insensitive" } },
+        { category: { contains: search, mode: "insensitive" } },
+        { district: { contains: search, mode: "insensitive" } },
+        { description: { contains: search, mode: "insensitive" } },
+        { farmer: { name: { contains: search, mode: "insensitive" } } },
       ];
     }
 
